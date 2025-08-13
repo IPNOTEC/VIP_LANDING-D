@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPNOTEC VIP - Create Your Virtual IP & Avatars</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #8f00f0;
+      --secondary: #00b0f0;
+      --accent: #ff6900;
+      --dark: #0a0a1a;
+      --darker: #050510;
+      --light: #e0e0ff;
+      --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+      --card-bg: rgba(20, 20, 40, 0.7);
+      --neon-cyan: #00f3ff;
+      --neon-glow: 0 0 10px currentColor;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Exo 2', sans-serif;
+      background: var(--darker);
+      color: var(--light);
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(143, 0, 240, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(0, 176, 240, 0.1) 0%, transparent 20%);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header Styles */
+    header {
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      background: rgba(10, 10, 30, 0.8);
+      border-bottom: 1px solid rgba(143, 0, 240, 0.3);
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--gradient);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .logo-text {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .tagline {
+      font-size: 14px;
+      color: var(--secondary);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    nav a {
+      color: var(--light);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 18px;
+      position: relative;
+      padding: 5px 0;
+      transition: all 0.3s ease;
+    }
+
+    nav a:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gradient);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--secondary);
+    }
+
+    nav a:hover:after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 100px 0 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 4rem;
+      font-weight: 900;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      background: linear-gradient(to right, var(--primary), var(--secondary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 20px rgba(143, 0, 240, 0.3);
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      font-weight: 600;
+    }
+
+    .hero p {
+      font-size: 1.4rem;
+      max-width: 700px;
+      margin: 0 auto 40px;
+      color: #a0a0e0;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: var(--gradient);
+      color: white;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      padding: 18px 45px;
+      border-radius: 50px;
+      text-decoration: none;
+      margin: 20px 10px;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 5px 25px rgba(143, 0, 240, 0.4);
+      border: none;
+      cursor: pointer;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 35px rgba(143, 0, 240, 0.6);
+    }
+
+    /* Virtual IP Section */
+    .virtual-ip-section {
+      padding: 100px 0;
+      background: rgba(5, 5, 15, 0.7);
+      backdrop-filter: blur(5px);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      background: linear-gradient(to right, var(--secondary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+
+    .section-subtitle {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto;
+      color: #a0a0e0;
+    }
+
+    .form-container {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 50px;
+      max-width: 800px;
+      margin: 0 auto;
+      border: 1px solid var(--primary);
+      box-shadow: 0 0 40px rgba(143, 0, 240, 0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    .input-group {
+      margin-bottom: 25px;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .input-group input, .input-group select {
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 176, 240, 0.3);
+      background: rgba(0, 0, 0, 0.4);
+      color: white;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+    }
+
+    .input-group input:focus, .input-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 15px rgba(143, 0, 240, 0.3);
+    }
+
+    .color-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    .color-option {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .color-option:hover {
+      transform: scale(1.1);
+    }
+
+    .color-option.selected {
+      border: 2px solid white;
+      box-shadow: 0 0 15px currentColor;
+    }
+
+    /* Avatar Creation Section */
+    .avatar-section {
+      padding: 100px 0;
+      background: rgba(10, 10, 30, 0.7);
+    }
+
+    .avatar-form {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 50px;
+      border: 1px solid var(--primary);
+      box-shadow: 0 0 40px rgba(143, 0, 240, 0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    .avatar-question {
+      margin-bottom: 30px;
+    }
+
+    .avatar-question h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      color: var(--neon-cyan);
+      text-shadow: var(--neon-glow);
+    }
+
+    .avatar-question p {
+      font-size: 0.9rem;
+      color: #a0a0e0;
+      margin-bottom: 15px;
+      font-style: italic;
+    }
+
+    .avatar-question textarea {
+      width: 100%;
+      padding: 15px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(0, 176, 240, 0.3);
+      color: white;
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .avatar-purpose {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .purpose-option {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(143, 0, 240, 0.3);
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .purpose-option:hover {
+      border-color: var(--primary);
+      box-shadow: 0 5px 15px rgba(143, 0, 240, 0.3);
+    }
+
+    .purpose-option.selected {
+      background: rgba(143, 0, 240, 0.2);
+      border-color: var(--primary);
+      box-shadow: 0 0 20px rgba(143, 0, 240, 0.5);
+    }
+
+    .purpose-option i {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: var(--secondary);
+    }
+
+    .random-generator {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .random-btn {
+      background: rgba(0, 176, 240, 0.2);
+      color: var(--neon-cyan);
+      padding: 8px 15px;
+      border-radius: 50px;
+      border: 1px solid var(--secondary);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+
+    .random-btn:hover {
+      background: rgba(0, 176, 240, 0.4);
+    }
+
+    /* Avatar Display Section */
+    .avatar-display {
+      margin-top: 40px;
+      display: none;
+    }
+
+    .avatar-display.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .avatar-card {
+      background: var(--card-bg);
+      border-radius: 15px;
+      padding: 30px;
+      border: 1px solid var(--primary);
+      box-shadow: 0 0 30px rgba(143, 0, 240, 0.3);
+      margin-bottom: 30px;
+    }
+
+    .avatar-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .avatar-icon {
+      width: 80px;
+      height: 80px;
+      background: var(--gradient);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin-right: 20px;
+    }
+
+    .avatar-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.8rem;
+      color: var(--secondary);
+    }
+
+    .avatar-purpose-badge {
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 50px;
+      background: rgba(0, 176, 240, 0.2);
+      color: var(--neon-cyan);
+      font-size: 0.9rem;
+      margin-top: 5px;
+      border: 1px solid var(--secondary);
+    }
+
+    .avatar-details {
+      margin-top: 20px;
+    }
+
+    .avatar-detail {
+      margin-bottom: 15px;
+    }
+
+    .avatar-detail h4 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+      color: var(--neon-cyan);
+    }
+
+    .avatar-detail p {
+      color: #b0b0f0;
+    }
+
+    .add-avatar-btn {
+      background: rgba(143, 0, 240, 0.2);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 12px 25px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 500;
+      display: inline-block;
+    }
+
+    .add-avatar-btn:hover {
+      background: rgba(143, 0, 240, 0.4);
+      transform: translateY(-2px);
+    }
+
+    /* Waitlist Section */
+    .waitlist-section {
+      padding: 100px 0;
+      text-align: center;
+      background: rgba(5, 5, 15, 0.8);
+    }
+
+    .waitlist-container {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 50px;
+      max-width: 800px;
+      margin: 0 auto;
+      border: 1px solid var(--primary);
+      box-shadow: 0 0 40px rgba(143, 0, 240, 0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    .price-tag {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3rem;
+      color: var(--neon-cyan);
+      margin: 20px 0;
+      text-shadow: var(--neon-glow);
+    }
+
+    .benefits-list {
+      list-style: none;
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    .benefits-list li {
+      padding: 15px;
+      border-bottom: 1px solid rgba(0, 176, 240, 0.2);
+      display: flex;
+      align-items: center;
+    }
+
+    .benefits-list li::before {
+      content: "✓";
+      color: var(--neon-cyan);
+      margin-right: 15px;
+      font-size: 1.5rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      padding: 70px 0 30px;
+      border-top: 1px solid rgba(143, 0, 240, 0.3);
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    .footer-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      margin-bottom: 20px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .footer-desc {
+      color: #a0a0e0;
+      margin-bottom: 20px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+    }
+
+    .social-icon {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: rgba(0, 176, 240, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--secondary);
+      transition: all 0.3s ease;
+    }
+
+    .social-icon:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-5px);
+    }
+
+    .footer-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.3rem;
+      margin-bottom: 25px;
+      color: var(--secondary);
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 15px;
+    }
+
+    .footer-links a {
+      color: #a0a0e0;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-links a:hover {
+      color: var(--secondary);
+    }
+
+    .footer-links i {
+      color: var(--primary);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(0, 176, 240, 0.1);
+      color: #a0a0e0;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero h1 {
+        font-size: 3rem;
+      }
+      
+      .hero h2 {
+        font-size: 2rem;
+      }
+      
+      .form-container, .avatar-form, .waitlist-container {
+        padding: 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+      }
+      
+      .hero {
+        padding: 70px 0 50px;
+      }
+      
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero h2 {
+        font-size: 1.8rem;
+      }
+      
+      .hero p {
+        font-size: 1.1rem;
+      }
+      
+      .avatar-purpose {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .avatar-header {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .avatar-icon {
+        margin-right: 0;
+        margin-bottom: 15px;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <div class="logo-icon">IP</div>
+          <div>
+            <div class="logo-text">IPNOTEC.VIP</div>
+            <div class="tagline">Future is Productive</div>
+          </div>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#virtual-ip">Virtual IP</a></li>
+            <li><a href="#avatars">Avatars</a></li>
+            <li><a href="#waitlist">Join Waitlist</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Create Your Virtual IP</h1>
+        <h2>Step Into Your Digital Future</h2>
+        <p>Generate your unique Virtual IP linked to your phone number, create multiple avatars for different purposes, and join the IPNOTEC VIP waitlist to be the first to access our future ecosystem.</p>
+        <a href="#virtual-ip" class="cta-button">Get Started</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Virtual IP Section -->
+  <section class="virtual-ip-section" id="virtual-ip">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Create Your Virtual IP</h2>
+        <p class="section-subtitle">Your phone number is your gateway to the IPNOTEC ecosystem. Create your unique Virtual IP to begin.</p>
+      </div>
+      
+      <div class="form-container">
+        <div class="input-group">
+          <label>Country Code:</label>
+          <select id="countryCode">
+            <option value="">Select Country</option>
+            <option value="1">United States (+1)</option>
+            <option value="44">United Kingdom (+44)</option>
+            <option value="91" selected>India (+91)</option>
+            <option value="61">Australia (+61)</option>
+            <option value="65">Singapore (+65)</option>
+            <option value="971">UAE (+971)</option>
+            <option value="966">Saudi Arabia (+966)</option>
+          </select>
+        </div>
+        
+        <div class="input-group">
+          <label>Phone Number:</label>
+          <input type="text" id="phoneNumber" placeholder="Enter your phone number">
+        </div>
+        
+        <div class="input-group">
+          <label>Date of Birth:</label>
+          <input type="date" id="dob">
+        </div>
+        
+        <button class="cta-button" onclick="generateVirtualIP()">Generate Virtual IP</button>
+        
+        <div class="output" id="virtualIpOutput" style="display: none; margin-top: 30px; padding: 20px; background: rgba(0,0,0,0.5); border-radius: 10px; border: 1px solid var(--primary);">
+          <h3 style="color: var(--neon-cyan); margin-bottom: 15px;">Your Virtual IP:</h3>
+          <div id="virtualIpResult" style="font-family: 'Orbitron', sans-serif; font-size: 1.5rem; word-break: break-all;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Avatar Creation Section -->
+  <section class="avatar-section" id="avatars">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Create Your Avatars</h2>
+        <p class="section-subtitle">Design multiple digital avatars for different aspects of your future self</p>
+      </div>
+      
+      <div class="avatar-form">
+        <div class="avatar-question">
+          <h3>1. Purpose of this Avatar</h3>
+          <p>Why are you creating this avatar? (e.g., entrepreneurial ventures, career aspirations, spiritual growth)</p>
+          <textarea id="avatarPurpose" placeholder="Example: 'This avatar represents my future as a tech entrepreneur building sustainable AI solutions'"></textarea>
+          <div class="random-generator">
+            <button class="random-btn" onclick="generateRandomPurpose()">Generate Random Purpose</button>
+          </div>
+        </div>
+        
+        <div class="avatar-question">
+          <h3>2. What are you looking for?</h3>
+          <p>Be specific about your goals with this avatar (e.g., networking, knowledge, investment opportunities)</p>
+          <textarea id="avatarGoals" placeholder="Example: 'Looking to connect with AI researchers and investors in the sustainability space'"></textarea>
+          <div class="random-generator">
+            <button class="random-btn" onclick="generateRandomGoals()">Generate Random Goals</button>
+          </div>
+        </div>
+        
+        <div class="avatar-question">
+          <h3>3. Avatar Type</h3>
+          <p>Is this avatar for personal, professional, or spiritual purposes?</p>
+          <div class="avatar-purpose">
+            <div class="purpose-option" onclick="selectPurpose(this, 'personal')">
+              <i class="fas fa-user"></i>
+              <h4>Personal</h4>
+              <p>Self-development, hobbies, lifestyle</p>
+            </div>
+            <div class="purpose-option" onclick="selectPurpose(this, 'professional')">
+              <i class="fas fa-briefcase"></i>
+              <h4>Professional</h4>
+              <p>Career, business, networking</p>
+            </div>
+            <div class="purpose-option" onclick="selectPurpose(this, 'spiritual')">
+              <i class="fas fa-spa"></i>
+              <h4>Spiritual</h4>
+              <p>Growth, mindfulness, community</p>
+            </div>
+          </div>
+        </div>
+        
+        <button class="cta-button" onclick="generateAvatar()">Generate Avatar</button>
+      </div>
+      
+      <div class="avatar-display" id="avatarDisplay">
+        <!-- Avatar cards will be added here dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Waitlist Section -->
+  <section class="waitlist-section" id="waitlist">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Join The VIP Waitlist</h2>
+        <p class="section-subtitle">Secure your spot for the IPNOTEC VIP app launch. We'll send installation details to your phone number when ready.</p>
+      </div>
+      
+      <div class="waitlist-container">
+        <div class="price-tag">₹1001</div>
+        <p>One-time fee to create your VIP profile and join the waitlist</p>
+        
+        <ul class="benefits-list">
+          <li>Your unique Virtual IP linked to your phone number</li>
+          <li>All your created avatars saved in your profile</li>
+          <li>Early access to the IPNOTEC VIP app</li>
+          <li>Invitation to exclusive launch events</li>
+          <li>Priority access to future tribe connections</li>
+        </ul>
+        
+        <button class="cta-button" onclick="joinWaitlist()">Join Waitlist & Pay ₹1001</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-info">
+          <div class="footer-logo">IPNOTEC.VIP</div>
+          <p class="footer-desc">Creating productive futures through digital identity innovation. Join us to step into your future.</p>
+          <div class="social-links">
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-discord"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-links">
+          <h3 class="footer-title">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="#virtual-ip"><i class="fas fa-chevron-right"></i> Virtual IP</a></li>
+            <li><a href="#avatars"><i class="fas fa-chevron-right"></i> Avatars</a></li>
+            <li><a href="#waitlist"><i class="fas fa-chevron-right"></i> Waitlist</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h3 class="footer-title">Contact</h3>
+          <ul class="footer-links">
+            <li><a href="#"><i class="fas fa-envelope"></i> contact@ipnotec.vip</a></li>
+            <li><a href="#"><i class="fas fa-map-marker-alt"></i> Future City Hub</a></li>
+            <li><a href="#"><i class="fas fa-calendar-alt"></i> Coming Soon</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="copyright">
+        <p>&copy; 2023 IPNOTEC.VIP. All rights reserved. Future is Productive™</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Virtual IP Generation
+    function generateVirtualIP() {
+      const countryCode = document.getElementById('countryCode').value;
+      const phoneNumber = document.getElementById('phoneNumber').value.trim();
+      const dob = document.getElementById('dob').value;
+      
+      if (!countryCode) {
+        alert("Please select your country code");
+        return;
+      }
+      
+      if (!phoneNumber) {
+        alert("Please enter your phone number");
+        return;
+      }
+      
+      if (!dob) {
+        alert("Please enter your date of birth");
+        return;
+      }
+      
+      // Simple hash generation for demo purposes
+      const hash = Math.floor(Math.random() * 1000000).toString().padStart(6, '0');
+      const virtualIP = `IP-${countryCode}-${phoneNumber.slice(-4)}-${hash}`;
+      
+      document.getElementById('virtualIpResult').textContent = virtualIP;
+      document.getElementById('virtualIpOutput').style.display = 'block';
+      
+      // Scroll to the result
+      document.getElementById('virtualIpOutput').scrollIntoView({ behavior: 'smooth' });
+    }
+    
+    // Avatar Purpose Examples
+    const purposeExamples = [
+      "This avatar represents my future as a tech entrepreneur building sustainable AI solutions",
+      "Creating this avatar to explore my potential as a digital nomad and content creator",
+      "This avatar will help me connect with like-minded spiritual seekers on a growth journey",
+      "Focused on building my professional network in the renewable energy sector",
+      "Exploring creative pursuits and artistic collaborations through this avatar",
+      "Developing leadership skills and connecting with mentors in my industry",
+      "Building a community around mindfulness and holistic wellness practices"
+    ];
+    
+    // Avatar Goals Examples
+    const goalsExamples = [
+      "Looking to connect with AI researchers and investors in the sustainability space",
+      "Seeking knowledge about remote work opportunities and digital nomad lifestyle",
+      "Want to participate in meditation retreats and spiritual growth workshops",
+      "Interested in finding co-founders for my clean energy startup idea",
+      "Looking for collaborators on creative projects and artistic ventures",
+      "Seeking mentorship and professional development opportunities",
+      "Want to build a community around holistic health and wellness"
+    ];
+    
+    // Random generators
+    function generateRandomPurpose() {
+      const randomPurpose = purposeExamples[Math.floor(Math.random() * purposeExamples.length)];
+      document.getElementById('avatarPurpose').value = randomPurpose;
+    }
+    
+    function generateRandomGoals() {
+      const randomGoals = goalsExamples[Math.floor(Math.random() * goalsExamples.length)];
+      document.getElementById('avatarGoals').value = randomGoals;
+    }
+    
+    // Purpose selection
+    let selectedPurpose = '';
+    
+    function selectPurpose(element, purpose) {
+      document.querySelectorAll('.purpose-option').forEach(opt => opt.classList.remove('selected'));
+      element.classList.add('selected');
+      selectedPurpose = purpose;
+    }
+    
+    // Avatar generation
+    function generateAvatar() {
+      const purpose = document.getElementById('avatarPurpose').value.trim();
+      const goals = document.getElementById('avatarGoals').value.trim();
+      
+      if (!purpose) {
+        alert("Please describe the purpose of your avatar");
+        return;
+      }
+      
+      if (!goals) {
+        alert("Please describe what you're looking for with this avatar");
+        return;
+      }
+      
+      if (!selectedPurpose) {
+        alert("Please select an avatar type");
+        return;
+      }
+      
+      // Generate avatar name based on purpose
+      const avatarName = generateAvatarName(purpose);
+      
+      // Create avatar card
+      const avatarDisplay = document.getElementById('avatarDisplay');
+      const avatarCard = document.createElement('div');
+      avatarCard.className = 'avatar-card';
+      avatarCard.innerHTML = `
+        <div class="avatar-header">
+          <div class="avatar-icon">
+            <i class="${getPurposeIcon(selectedPurpose)}"></i>
+          </div>
+          <div>
+            <div class="avatar-title">${avatarName}</div>
+            <div class="avatar-purpose-badge">${selectedPurpose.charAt(0).toUpperCase() + selectedPurpose.slice(1)}</div>
+          </div>
+        </div>
+        <div class="avatar-details">
+          <div class="avatar-detail">
+            <h4>Purpose</h4>
+            <p>${purpose}</p>
+          </div>
+          <div class="avatar-detail">
+            <h4>Goals</h4>
+            <p>${goals}</p>
+          </div>
+        </div>
+      `;
+      
+      avatarDisplay.appendChild(avatarCard);
+      avatarDisplay.classList.add('active');
+      
+      // Scroll to the new avatar
+      avatarCard.scrollIntoView({ behavior: 'smooth' });
+      
+      // Reset form
+      document.getElementById('avatarPurpose').value = '';
+      document.getElementById('avatarGoals').value = '';
+      document.querySelectorAll('.purpose-option').forEach(opt => opt.classList.remove('selected'));
+      selectedPurpose = '';
+    }
+    
+    function generateAvatarName(purpose) {
+      const words = purpose.split(' ');
+      const descriptors = [
+        "Quantum", "Nexus", "Vortex", "Zenith", "Aether", "Orion", "Nova",
+        "Pinnacle", "Horizon", "Eclipse", "Infinity", "Odyssey", "Vertex"
+      ];
+      
+      const randomDescriptor = descriptors[Math.floor(Math.random() * descriptors.length)];
+      const focusWord = words.length > 3 ? words[3] : words[words.length - 1];
+      
+      return `${randomDescriptor} ${focusWord.charAt(0).toUpperCase() + focusWord.slice(1)}`;
+    }
+    
+    function getPurposeIcon(purpose) {
+      switch(purpose) {
+        case 'personal': return 'fas fa-user';
+        case 'professional': return 'fas fa-briefcase';
+        case 'spiritual': return 'fas fa-spa';
+        default: return 'fas fa-user';
+      }
+    }
+    
+    // Waitlist function
+    function joinWaitlist() {
+      const virtualIP = document.getElementById('virtualIpResult')?.textContent;
+      const avatars = document.querySelectorAll('.avatar-card');
+      
+      if (!virtualIP) {
+        alert("Please generate your Virtual IP first");
+        document.getElementById('virtual-ip').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      
+      if (avatars.length === 0) {
+        alert("Please create at least one avatar before joining the waitlist");
+        document.getElementById('avatars').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      
+      // In a real implementation, this would process payment and submit data
+      alert("Thank you for joining the IPNOTEC VIP waitlist! We'll send app installation details to your phone number when ready.");
+    }
+    
+    // Smooth scrolling for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
