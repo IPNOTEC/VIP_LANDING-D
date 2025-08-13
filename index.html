@@ -1,1080 +1,819 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IPNOTEC VIP - Create Your Virtual IP & Avatars</title>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    :root {
-      --primary: #8f00f0;
-      --secondary: #00b0f0;
-      --accent: #ff6900;
-      --dark: #0a0a1a;
-      --darker: #050510;
-      --light: #e0e0ff;
-      --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
-      --card-bg: rgba(20, 20, 40, 0.7);
-      --neon-cyan: #00f3ff;
-      --neon-glow: 0 0 10px currentColor;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Exo 2', sans-serif;
-      background: var(--darker);
-      color: var(--light);
-      background-image: 
-        radial-gradient(circle at 10% 20%, rgba(143, 0, 240, 0.1) 0%, transparent 20%),
-        radial-gradient(circle at 90% 80%, rgba(0, 176, 240, 0.1) 0%, transparent 20%);
-      overflow-x: hidden;
-      line-height: 1.6;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Header Styles */
-    header {
-      padding: 20px 0;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(10px);
-      background: rgba(10, 10, 30, 0.8);
-      border-bottom: 1px solid rgba(143, 0, 240, 0.3);
-    }
-
-    .header-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .logo-icon {
-      width: 50px;
-      height: 50px;
-      background: var(--gradient);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      font-weight: bold;
-    }
-
-    .logo-text {
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 700;
-      font-size: 28px;
-      background: linear-gradient(to right, var(--primary), var(--secondary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .tagline {
-      font-size: 14px;
-      color: var(--secondary);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-top: 3px;
-    }
-
-    nav ul {
-      display: flex;
-      list-style: none;
-      gap: 30px;
-    }
-
-    nav a {
-      color: var(--light);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 18px;
-      position: relative;
-      padding: 5px 0;
-      transition: all 0.3s ease;
-    }
-
-    nav a:after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--gradient);
-      transition: width 0.3s ease;
-    }
-
-    nav a:hover {
-      color: var(--secondary);
-    }
-
-    nav a:hover:after {
-      width: 100%;
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 100px 0 80px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-content {
-      max-width: 800px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero h1 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 4rem;
-      font-weight: 900;
-      margin-bottom: 20px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      background: linear-gradient(to right, var(--primary), var(--secondary), var(--accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: 0 0 20px rgba(143, 0, 240, 0.3);
-    }
-
-    .hero h2 {
-      font-size: 2.5rem;
-      margin-bottom: 30px;
-      font-weight: 600;
-    }
-
-    .hero p {
-      font-size: 1.4rem;
-      max-width: 700px;
-      margin: 0 auto 40px;
-      color: #a0a0e0;
-    }
-
-    .cta-button {
-      display: inline-block;
-      background: var(--gradient);
-      color: white;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      padding: 18px 45px;
-      border-radius: 50px;
-      text-decoration: none;
-      margin: 20px 10px;
-      transition: all 0.3s ease;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      box-shadow: 0 5px 25px rgba(143, 0, 240, 0.4);
-      border: none;
-      cursor: pointer;
-    }
-
-    .cta-button:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 35px rgba(143, 0, 240, 0.6);
-    }
-
-    /* Virtual IP Section */
-    .virtual-ip-section {
-      padding: 100px 0;
-      background: rgba(5, 5, 15, 0.7);
-      backdrop-filter: blur(5px);
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 70px;
-    }
-
-    .section-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 2.5rem;
-      margin-bottom: 20px;
-      background: linear-gradient(to right, var(--secondary), var(--accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-transform: uppercase;
-    }
-
-    .section-subtitle {
-      font-size: 1.3rem;
-      max-width: 700px;
-      margin: 0 auto;
-      color: #a0a0e0;
-    }
-
-    .form-container {
-      background: var(--card-bg);
-      border-radius: 20px;
-      padding: 50px;
-      max-width: 800px;
-      margin: 0 auto;
-      border: 1px solid var(--primary);
-      box-shadow: 0 0 40px rgba(143, 0, 240, 0.2);
-      backdrop-filter: blur(10px);
-    }
-
-    .input-group {
-      margin-bottom: 25px;
-      text-align: left;
-    }
-
-    .input-group label {
-      display: block;
-      margin-bottom: 10px;
-      font-weight: 600;
-      color: var(--secondary);
-    }
-
-    .input-group input, .input-group select {
-      width: 100%;
-      padding: 15px 20px;
-      border-radius: 10px;
-      border: 1px solid rgba(0, 176, 240, 0.3);
-      background: rgba(0, 0, 0, 0.4);
-      color: white;
-      font-size: 1.1rem;
-      transition: all 0.3s ease;
-    }
-
-    .input-group input:focus, .input-group select:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 15px rgba(143, 0, 240, 0.3);
-    }
-
-    .color-options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
-      justify-content: center;
-      margin: 20px 0;
-    }
-
-    .color-option {
-      width: 50px;
-      height: 50px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      border: 2px solid transparent;
-    }
-
-    .color-option:hover {
-      transform: scale(1.1);
-    }
-
-    .color-option.selected {
-      border: 2px solid white;
-      box-shadow: 0 0 15px currentColor;
-    }
-
-    /* Avatar Creation Section */
-    .avatar-section {
-      padding: 100px 0;
-      background: rgba(10, 10, 30, 0.7);
-    }
-
-    .avatar-form {
-      background: var(--card-bg);
-      border-radius: 20px;
-      padding: 50px;
-      border: 1px solid var(--primary);
-      box-shadow: 0 0 40px rgba(143, 0, 240, 0.2);
-      backdrop-filter: blur(10px);
-    }
-
-    .avatar-question {
-      margin-bottom: 30px;
-    }
-
-    .avatar-question h3 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.3rem;
-      margin-bottom: 15px;
-      color: var(--neon-cyan);
-      text-shadow: var(--neon-glow);
-    }
-
-    .avatar-question p {
-      font-size: 0.9rem;
-      color: #a0a0e0;
-      margin-bottom: 15px;
-      font-style: italic;
-    }
-
-    .avatar-question textarea {
-      width: 100%;
-      padding: 15px;
-      border-radius: 10px;
-      background: rgba(0, 0, 0, 0.4);
-      border: 1px solid rgba(0, 176, 240, 0.3);
-      color: white;
-      min-height: 100px;
-      resize: vertical;
-    }
-
-    .avatar-purpose {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-      margin-top: 15px;
-    }
-
-    .purpose-option {
-      background: rgba(0, 0, 0, 0.4);
-      border: 1px solid rgba(143, 0, 240, 0.3);
-      border-radius: 10px;
-      padding: 15px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .purpose-option:hover {
-      border-color: var(--primary);
-      box-shadow: 0 5px 15px rgba(143, 0, 240, 0.3);
-    }
-
-    .purpose-option.selected {
-      background: rgba(143, 0, 240, 0.2);
-      border-color: var(--primary);
-      box-shadow: 0 0 20px rgba(143, 0, 240, 0.5);
-    }
-
-    .purpose-option i {
-      font-size: 2rem;
-      margin-bottom: 10px;
-      color: var(--secondary);
-    }
-
-    .random-generator {
-      display: flex;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .random-btn {
-      background: rgba(0, 176, 240, 0.2);
-      color: var(--neon-cyan);
-      padding: 8px 15px;
-      border-radius: 50px;
-      border: 1px solid var(--secondary);
-      cursor: pointer;
-      transition: all 0.3s ease;
-      font-size: 0.9rem;
-    }
-
-    .random-btn:hover {
-      background: rgba(0, 176, 240, 0.4);
-    }
-
-    /* Avatar Display Section */
-    .avatar-display {
-      margin-top: 40px;
-      display: none;
-    }
-
-    .avatar-display.active {
-      display: block;
-      animation: fadeIn 0.5s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .avatar-card {
-      background: var(--card-bg);
-      border-radius: 15px;
-      padding: 30px;
-      border: 1px solid var(--primary);
-      box-shadow: 0 0 30px rgba(143, 0, 240, 0.3);
-      margin-bottom: 30px;
-    }
-
-    .avatar-header {
-      display: flex;
-      align-items: center;
-      margin-bottom: 20px;
-    }
-
-    .avatar-icon {
-      width: 80px;
-      height: 80px;
-      background: var(--gradient);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 30px;
-      margin-right: 20px;
-    }
-
-    .avatar-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.8rem;
-      color: var(--secondary);
-    }
-
-    .avatar-purpose-badge {
-      display: inline-block;
-      padding: 5px 15px;
-      border-radius: 50px;
-      background: rgba(0, 176, 240, 0.2);
-      color: var(--neon-cyan);
-      font-size: 0.9rem;
-      margin-top: 5px;
-      border: 1px solid var(--secondary);
-    }
-
-    .avatar-details {
-      margin-top: 20px;
-    }
-
-    .avatar-detail {
-      margin-bottom: 15px;
-    }
-
-    .avatar-detail h4 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.1rem;
-      margin-bottom: 5px;
-      color: var(--neon-cyan);
-    }
-
-    .avatar-detail p {
-      color: #b0b0f0;
-    }
-
-    .add-avatar-btn {
-      background: rgba(143, 0, 240, 0.2);
-      color: var(--primary);
-      border: 1px solid var(--primary);
-      padding: 12px 25px;
-      border-radius: 50px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 500;
-      display: inline-block;
-    }
-
-    .add-avatar-btn:hover {
-      background: rgba(143, 0, 240, 0.4);
-      transform: translateY(-2px);
-    }
-
-    /* Waitlist Section */
-    .waitlist-section {
-      padding: 100px 0;
-      text-align: center;
-      background: rgba(5, 5, 15, 0.8);
-    }
-
-    .waitlist-container {
-      background: var(--card-bg);
-      border-radius: 20px;
-      padding: 50px;
-      max-width: 800px;
-      margin: 0 auto;
-      border: 1px solid var(--primary);
-      box-shadow: 0 0 40px rgba(143, 0, 240, 0.3);
-      backdrop-filter: blur(10px);
-    }
-
-    .price-tag {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 3rem;
-      color: var(--neon-cyan);
-      margin: 20px 0;
-      text-shadow: var(--neon-glow);
-    }
-
-    .benefits-list {
-      list-style: none;
-      max-width: 600px;
-      margin: 0 auto 30px;
-    }
-
-    .benefits-list li {
-      padding: 15px;
-      border-bottom: 1px solid rgba(0, 176, 240, 0.2);
-      display: flex;
-      align-items: center;
-    }
-
-    .benefits-list li::before {
-      content: "✓";
-      color: var(--neon-cyan);
-      margin-right: 15px;
-      font-size: 1.5rem;
-    }
-
-    /* Footer */
-    footer {
-      background: var(--dark);
-      padding: 70px 0 30px;
-      border-top: 1px solid rgba(143, 0, 240, 0.3);
-    }
-
-    .footer-content {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 40px;
-      margin-bottom: 50px;
-    }
-
-    .footer-logo {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 2rem;
-      margin-bottom: 20px;
-      background: linear-gradient(to right, var(--primary), var(--secondary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .footer-desc {
-      color: #a0a0e0;
-      margin-bottom: 20px;
-    }
-
-    .social-links {
-      display: flex;
-      gap: 15px;
-    }
-
-    .social-icon {
-      width: 45px;
-      height: 45px;
-      border-radius: 50%;
-      background: rgba(0, 176, 240, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      color: var(--secondary);
-      transition: all 0.3s ease;
-    }
-
-    .social-icon:hover {
-      background: var(--primary);
-      color: white;
-      transform: translateY(-5px);
-    }
-
-    .footer-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.3rem;
-      margin-bottom: 25px;
-      color: var(--secondary);
-    }
-
-    .footer-links {
-      list-style: none;
-    }
-
-    .footer-links li {
-      margin-bottom: 15px;
-    }
-
-    .footer-links a {
-      color: #a0a0e0;
-      text-decoration: none;
-      transition: all 0.3s ease;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .footer-links a:hover {
-      color: var(--secondary);
-    }
-
-    .footer-links i {
-      color: var(--primary);
-    }
-
-    .copyright {
-      text-align: center;
-      padding-top: 30px;
-      border-top: 1px solid rgba(0, 176, 240, 0.1);
-      color: #a0a0e0;
-    }
-
-    /* Responsive */
-    @media (max-width: 992px) {
-      .hero h1 {
-        font-size: 3rem;
-      }
-      
-      .hero h2 {
-        font-size: 2rem;
-      }
-      
-      .form-container, .avatar-form, .waitlist-container {
-        padding: 30px;
-      }
-    }
-
-    @media (max-width: 768px) {
-      nav ul {
-        display: none;
-      }
-      
-      .hero {
-        padding: 70px 0 50px;
-      }
-      
-      .hero h1 {
-        font-size: 2.5rem;
-      }
-      
-      .hero h2 {
-        font-size: 1.8rem;
-      }
-      
-      .hero p {
-        font-size: 1.1rem;
-      }
-      
-      .avatar-purpose {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .avatar-header {
-        flex-direction: column;
-        text-align: center;
-      }
-      
-      .avatar-icon {
-        margin-right: 0;
-        margin-bottom: 15px;
-      }
-      
-      .section-title {
-        font-size: 2rem;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPNOTEC VIP | Forge Your Future Identity</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            /* Sci-Fi VIBGYOR Theme */
+            --sf-bg: #000000;
+            --sf-card: #111111;
+            --sf-text: #ffffff;
+            --sf-accent: #00ffea;
+            --sf-violet: #c724ff;
+            --sf-indigo: #6a00ff;
+            --sf-blue: #006eff;
+            --sf-green: #00ff88;
+            --sf-yellow: #ffe600;
+            --sf-orange: #ff6a00;
+            --sf-red: #ff0033;
+            --sf-white: #ffffff;
+            --sf-glow: 0 0 15px currentColor;
+            
+            /* VIP Colors */
+            --violet: #8F00FF;
+            --indigo: #4B0082;
+            --blue: #0077B6;
+            --green: #00FF00;
+            --yellow: #FFFF00;
+            --orange: #FF8C00;
+            --red: #FF0000;
+            --grey: #777777;
+            
+            /* Backgrounds */
+            --dark-bg: #0a0a0a;
+            --card-bg: rgba(30, 30, 30, 0.9);
+            
+            /* Effects */
+            --neon-glow: 0 0 20px currentColor;
+            --transition: all 0.3s ease;
+            
+            /* Fonts */
+            --font-main: 'Space Mono', monospace;
+            --font-futuristic: 'Orbitron', sans-serif;
+            
+            --current-color: #00B0F0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            background: var(--sf-bg);
+            color: var(--sf-text);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* Cyber Grid Background */
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:  
+                linear-gradient(rgba(143, 0, 240, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 176, 240, 0.07) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: -3;
+        }
+        
+        .glow-line {
+            position: fixed;
+            height: 2px;
+            width: 100%;
+            background: var(--sf-accent);
+            filter: blur(20px);
+            animation: scan 10s infinite linear alternate;
+            z-index: -2;
+            opacity: 0.5;
+        }
+        
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 99%; }
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--sf-violet), var(--sf-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: var(--sf-glow);
+            letter-spacing: 2px;
+            font-family: var(--font-futuristic);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .nav-link {
+            color: var(--sf-text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--sf-accent);
+            text-shadow: var(--sf-glow);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--sf-accent);
+            transition: var(--transition);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            text-align: center;
+            padding: 4rem 1rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            color: var(--sf-white);
+            text-shadow: 0 0 15px var(--sf-violet), 0 0 30px var(--sf-blue);
+            letter-spacing: 4px;
+            font-family: var(--font-futuristic);
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+            color: #ccc;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+        
+        .cta-button {
+            background: linear-gradient(90deg, var(--sf-violet), var(--sf-blue));
+            color: var(--sf-white);
+            font-weight: bold;
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: var(--font-futuristic);
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition);
+            margin-top: 2rem;
+            box-shadow: 0 0 25px rgba(199, 36, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(199, 36, 255, 0.7);
+        }
+        
+        .cta-button::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 20px;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(25deg);
+            transition: all 0.6s;
+        }
+        
+        .cta-button:hover::after {
+            left: 120%;
+        }
+        
+        /* Terminal Boxes */
+        .terminal-box {
+            background: var(--sf-card);
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--sf-accent);
+            box-shadow: 0 0 30px rgba(0, 255, 234, 0.2), inset 0 0 15px rgba(0,0,0,0.5);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .terminal-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 255, 234, 0.3), inset 0 0 15px rgba(0,0,0,0.5);
+        }
+        
+        .terminal-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--sf-accent);
+            text-shadow: var(--sf-glow);
+            font-family: var(--font-futuristic);
+            letter-spacing: 1px;
+        }
+        
+        .terminal-description {
+            color: #ccc;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        /* Input Group */
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .input-label {
+            color: var(--sf-white);
+            display: block;
+            margin-bottom: 0.7rem;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: var(--font-futuristic);
+        }
+        
+        input, select, textarea {
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--sf-white);
+            border: 1px solid var(--sf-accent);
+            padding: 1rem;
+            border-radius: 8px;
+            width: 100%;
+            box-sizing: border-box;
+            font-family: inherit;
+            font-size: 1.05rem;
+            transition: var(--transition);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--sf-white);
+            box-shadow: 0 0 15px var(--sf-accent);
+        }
+        
+        .action-button {
+            background: var(--sf-accent);
+            color: var(--sf-bg);
+            font-weight: bold;
+            padding: 1.1rem;
+            border: none;
+            margin-top: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--sf-accent);
+            font-family: var(--font-futuristic);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            width: 100%;
+        }
+        
+        .action-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px var(--sf-accent);
+        }
+        
+        .random-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--sf-white);
+            border: 1px solid var(--sf-accent);
+            padding: 0.9rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            margin-left: 1rem;
+        }
+        
+        .random-btn:hover {
+            background: rgba(199, 36, 255, 0.2);
+            border-color: var(--sf-violet);
+        }
+        
+        /* Color Options */
+        .color-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .color-option {
+            height: 50px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .color-option:hover { 
+            transform: scale(1.05); 
+            box-shadow: 0 0 15px currentColor;
+        }
+        
+        .color-option.selected {
+            border: 2px solid var(--sf-white);
+            box-shadow: 0 0 20px var(--sf-white);
+        }
+        
+        .color-tooltip {
+            position: absolute;
+            bottom: 110%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 10;
+            border: 1px solid var(--sf-accent);
+            pointer-events: none;
+        }
+        
+        .color-option:hover .color-tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        /* Output */
+        .output {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 1.5rem;
+            border: 1px solid var(--sf-accent);
+            border-radius: 8px;
+            margin-top: 2rem;
+            font-size: 1.1rem;
+            color: var(--sf-white);
+            display: none;
+            box-shadow: inset 0 0 10px var(--sf-accent);
+            word-break: break-all;
+        }
+        
+        .output.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .number {  
+            color: var(--sf-accent);  
+            font-weight: bold;
+        }
+        
+        .highlight {  
+            color: var(--sf-white);  
+            font-weight: bold;
+            text-shadow: 0 0 5px var(--sf-accent);
+        }
+        
+        /* Avatar List */
+        .avatar-list {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .avatar-card {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1.5rem;
+            border-left: 5px solid var(--current-color);
+            border-radius: 8px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+            transition: var(--transition);
+        }
+        
+        .avatar-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px var(--current-color);
+        }
+        
+        .avatar-summary {
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            color: #ccc;
+        }
+        
+        .avatar-summary .highlight {
+            color: var(--current-color);
+            text-transform: uppercase;
+        }
+        
+        .avatar-id {
+            font-family: var(--font-futuristic);
+            font-size: 1.5rem;
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px dashed var(--current-color);
+            word-break: break-all;
+            color: var(--current-color);
+            text-shadow: 0 0 10px var(--current-color);
+        }
+        
+        /* Final CTA Box */
+        .final-cta-box {
+            text-align: center;
+            padding: 2.5rem;
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            font-family: var(--font-futuristic);
+            color: var(--sf-green);
+            text-shadow: 0 0 15px var(--sf-green);
+            margin: 1rem 0;
+        }
+        
+        .confirmation-message {
+            color: var(--sf-green);
+            font-size: 1.8rem;
+            text-shadow: 0 0 10px var(--sf-green);
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem 0;
+            font-size: 0.9rem;
+            color: #888;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 3rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            .hero-title { font-size: 2.5rem; }
+            .terminal-box { padding: 1.5rem; }
+            .terminal-title { font-size: 1.5rem; }
+            .nav-links { display: none; }
+        }
+    </style>
 </head>
 <body>
-  <!-- Header -->
-  <header>
+    <div class="cyber-grid"></div>
+    <div class="glow-line" style="animation-duration: 12s;"></div>
+    <div class="glow-line" style="animation-delay: -5s; animation-direction: alternate-reverse;"></div>
+    
     <div class="container">
-      <div class="header-content">
-        <div class="logo">
-          <div class="logo-icon">IP</div>
-          <div>
-            <div class="logo-text">IPNOTEC.VIP</div>
-            <div class="tagline">Future is Productive</div>
-          </div>
-        </div>
-        <nav>
-          <ul>
-            <li><a href="#virtual-ip">Virtual IP</a></li>
-            <li><a href="#avatars">Avatars</a></li>
-            <li><a href="#waitlist">Join Waitlist</a></li>
-          </ul>
-        </nav>
-      </div>
-    </div>
-  </header>
-
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-content">
-        <h1>Create Your Virtual IP</h1>
-        <h2>Step Into Your Digital Future</h2>
-        <p>Generate your unique Virtual IP linked to your phone number, create multiple avatars for different purposes, and join the IPNOTEC VIP waitlist to be the first to access our future ecosystem.</p>
-        <a href="#virtual-ip" class="cta-button">Get Started</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Virtual IP Section -->
-  <section class="virtual-ip-section" id="virtual-ip">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Create Your Virtual IP</h2>
-        <p class="section-subtitle">Your phone number is your gateway to the IPNOTEC ecosystem. Create your unique Virtual IP to begin.</p>
-      </div>
-      
-      <div class="form-container">
-        <div class="input-group">
-          <label>Country Code:</label>
-          <select id="countryCode">
-            <option value="">Select Country</option>
-            <option value="1">United States (+1)</option>
-            <option value="44">United Kingdom (+44)</option>
-            <option value="91" selected>India (+91)</option>
-            <option value="61">Australia (+61)</option>
-            <option value="65">Singapore (+65)</option>
-            <option value="971">UAE (+971)</option>
-            <option value="966">Saudi Arabia (+966)</option>
-          </select>
-        </div>
-        
-        <div class="input-group">
-          <label>Phone Number:</label>
-          <input type="text" id="phoneNumber" placeholder="Enter your phone number">
-        </div>
-        
-        <div class="input-group">
-          <label>Date of Birth:</label>
-          <input type="date" id="dob">
-        </div>
-        
-        <button class="cta-button" onclick="generateVirtualIP()">Generate Virtual IP</button>
-        
-        <div class="output" id="virtualIpOutput" style="display: none; margin-top: 30px; padding: 20px; background: rgba(0,0,0,0.5); border-radius: 10px; border: 1px solid var(--primary);">
-          <h3 style="color: var(--neon-cyan); margin-bottom: 15px;">Your Virtual IP:</h3>
-          <div id="virtualIpResult" style="font-family: 'Orbitron', sans-serif; font-size: 1.5rem; word-break: break-all;"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Avatar Creation Section -->
-  <section class="avatar-section" id="avatars">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Create Your Avatars</h2>
-        <p class="section-subtitle">Design multiple digital avatars for different aspects of your future self</p>
-      </div>
-      
-      <div class="avatar-form">
-        <div class="avatar-question">
-          <h3>1. Purpose of this Avatar</h3>
-          <p>Why are you creating this avatar? (e.g., entrepreneurial ventures, career aspirations, spiritual growth)</p>
-          <textarea id="avatarPurpose" placeholder="Example: 'This avatar represents my future as a tech entrepreneur building sustainable AI solutions'"></textarea>
-          <div class="random-generator">
-            <button class="random-btn" onclick="generateRandomPurpose()">Generate Random Purpose</button>
-          </div>
-        </div>
-        
-        <div class="avatar-question">
-          <h3>2. What are you looking for?</h3>
-          <p>Be specific about your goals with this avatar (e.g., networking, knowledge, investment opportunities)</p>
-          <textarea id="avatarGoals" placeholder="Example: 'Looking to connect with AI researchers and investors in the sustainability space'"></textarea>
-          <div class="random-generator">
-            <button class="random-btn" onclick="generateRandomGoals()">Generate Random Goals</button>
-          </div>
-        </div>
-        
-        <div class="avatar-question">
-          <h3>3. Avatar Type</h3>
-          <p>Is this avatar for personal, professional, or spiritual purposes?</p>
-          <div class="avatar-purpose">
-            <div class="purpose-option" onclick="selectPurpose(this, 'personal')">
-              <i class="fas fa-user"></i>
-              <h4>Personal</h4>
-              <p>Self-development, hobbies, lifestyle</p>
+        <header class="header">
+            <div class="logo">IPNOTEC VIP</div>
+            <div class="nav-links">
+                <a href="#identity" class="nav-link">IDENTITY</a>
+                <a href="#avatars" class="nav-link">AVATARS</a>
+                <a href="#realms" class="nav-link">REALMS</a>
+                <a href="#access" class="nav-link">ACCESS</a>
             </div>
-            <div class="purpose-option" onclick="selectPurpose(this, 'professional')">
-              <i class="fas fa-briefcase"></i>
-              <h4>Professional</h4>
-              <p>Career, business, networking</p>
+        </header>
+        
+        <section class="hero-section">
+            <h1 class="hero-title">FORGE YOUR FUTURE IDENTITY</h1>
+            <p class="hero-subtitle">The future isn't something you wait for; it's something you build. Forge your digital soul, connect with your future tribe, and claim your place in the new reality.</p>
+            <button class="cta-button">BEGIN YOUR ASCENSION</button>
+        </section>
+        
+        <section id="identity">
+            <div class="terminal-box">
+                <h2 class="terminal-title">Step 1: Authenticate Your Core Identity</h2>
+                <div class="terminal-description">[Your Virtual IP (I-ID) is your unique, unforgeable key to the IPNOTEC ecosystem. It anchors your digital self to your real-world identity.]</div>
+                
+                <div class="input-group">
+                    <label for="countryCode" class="input-label">Country Code:</label>
+                    <select id="countryCode">
+                        <option value="">Select Country</option>
+                        <option value="91">India (+91)</option>
+                        <option value="1">United States (+1)</option>
+                        <option value="44">United Kingdom (+44)</option>
+                        <option value="971">UAE (+971)</option>
+                        <option value="65">Singapore (+65)</option>
+                        <option value="61">Australia (+61)</option>
+                        <option value="1">Canada (+1)</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="phone" class="input-label">Phone Number:</label>
+                    <input type="tel" id="phone" placeholder="Enter your 10-digit phone number" />
+                </div>
+                
+                <div class="input-group">
+                    <label for="dob" class="input-label">Date of Birth:</label>
+                    <input type="date" id="dob" />
+                </div>
+                
+                <button class="action-button" onclick="generateIID()">Generate Virtual IP</button>
+                
+                <div class="output" id="iidOutput">
+                    <div>> Analyzing Biometric Vectors... DONE</div>
+                    <div>> Calculating Phone Sum: <span id="phoneSum" class="number"></span></div>
+                    <div>> Calculating DOB Sum: <span id="dobSum" class="number"></span></div>
+                    <div>> Generating IPNOTEC CODE [IP-C]: <span id="ipcCode" class="number"></span></div>
+                    <br>
+                    <div>> Your Virtual IP (I-ID) is: <span id="finalIID" class="number"></span></div>
+                    <div class="highlight">> Authentication Complete. This I-ID is now permanently bonded to you.</div>
+                </div>
             </div>
-            <div class="purpose-option" onclick="selectPurpose(this, 'spiritual')">
-              <i class="fas fa-spa"></i>
-              <h4>Spiritual</h4>
-              <p>Growth, mindfulness, community</p>
+        </section>
+        
+        <section id="avatars">
+            <div class="terminal-box">
+                <h2 class="terminal-title">Step 2: Forge Your Future Avatars</h2>
+                <div class="terminal-description">[Your I-ID is singular. Your potential is not. Create any number of avatars to explore every facet of your ambition. Each avatar connects you to a unique Future Tribe.]</div>
+                
+                <div class="input-group">
+                    <label for="avatarPurpose" class="input-label">Purpose of this Avatar?</label>
+                    <textarea id="avatarPurpose" placeholder="e.g., To launch a sustainable tech startup, to build a global network of artists, to explore spiritual growth..."></textarea>
+                </div>
+                
+                <div class="input-group">
+                    <label for="avatarLookingFor" class="input-label">What does this Avatar seek?</label>
+                    <div style="display: flex; gap: 1rem;">
+                        <textarea id="avatarLookingFor" placeholder="e.g., Seed funding and mentorship, collaborators for a film project, a community focused on mindfulness..." style="flex: 1;"></textarea>
+                        <button class="random-btn" onclick="generateRandomAspiration()">RANDOM</button>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="avatarReason" class="input-label">Is this Avatar's purpose Personal, Professional, or Spiritual?</label>
+                    <select id="avatarReason">
+                        <option value="PROFESSIONAL">Professional</option>
+                        <option value="PERSONAL">Personal</option>
+                        <option value="SPIRITUAL">Spiritual</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="futureName" class="input-label">This Avatar's Callsign:</label>
+                    <div style="display: flex; gap: 1rem;">
+                        <input type="text" id="futureName" placeholder="Enter a name for this avatar" style="flex: 1;" />
+                        <button class="random-btn" onclick="generateRandomName()">RANDOM</button>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label">Choose Avatar's Future Tribe:</label>
+                    <div class="color-options" id="tribeOptions">
+                        <div class="color-option selected" style="background-color: #8F00F0;" data-color-hex="#8F00F0" data-code="VIP"><span class="color-tooltip">Venture & Wealth</span></div>
+                        <div class="color-option" style="background-color: #4B0082;" data-color-hex="#4B0082" data-code="IPI"><span class="color-tooltip">IT & Industrialists</span></div>
+                        <div class="color-option" style="background-color: #0070B0;" data-color-hex="#0070B0" data-code="IPB"><span class="color-tooltip">Branding & Marketing</span></div>
+                        <div class="color-option" style="background-color: #45DE10;" data-color-hex="#45DE10" data-code="IPG"><span class="color-tooltip">Green & Environmental</span></div>
+                        <div class="color-option" style="background-color: #FFF000;" data-color-hex="#FFF000" data-code="IPY"><span class="color-tooltip">Youth & Education</span></div>
+                        <div class="color-option" style="background-color: #FF6900;" data-color-hex="#FF6900" data-code="IPO"><span class="color-tooltip">Culture & Arts</span></div>
+                        <div class="color-option" style="background-color: #FF000F;" data-color-hex="#FF000F" data-code="IPR"><span class="color-tooltip">Real Estate & Recreation</span></div>
+                        <div class="color-option" style="background-color: #FFFFFF; border: 1px solid #555;" data-color-hex="#FFFFFF" data-code="IPW"><span class="color-tooltip">Health & Policy</span></div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="futureCity" class="input-label">Avatar's Base of Operations:</label>
+                    <select id="futureCity">
+                        <option value="">Select Future City</option>
+                        <optgroup label="Indian Cities">
+                            <option value="BLR">Bangalore (BLR)</option> <option value="BOM">Mumbai (BOM)</option> <option value="DEL">Delhi (DEL)</option> <option value="HYD">Hyderabad (HYD)</option> <option value="MAA">Chennai (MAA)</option> <option value="PNQ">Pune (PNQ)</option> <option value="CCU">Kolkata (CCU)</option> <option value="GOI">Goa (GOI)</option>
+                        </optgroup>
+                        <optgroup label="Global Cities">
+                            <option value="DXB">Dubai (DXB)</option> <option value="SFO">San Francisco (SFO)</option> <option value="NYC">New York (NYC)</option> <option value="LON">London (LHR)</option> <option value="SIN">Singapore (SIN)</option> <option value="TOK">Tokyo (TOK)</option> <option value="SYD">Sydney (SYD)</option> <option value="BER">Berlin (BER)</option>
+                        </optgroup>
+                    </select>
+                </div>
+                
+                <button class="action-button" onclick="generateAvatar()">Forge This Avatar</button>
+                <div id="avatarList" class="avatar-list"></div>
             </div>
-          </div>
-        </div>
+        </section>
         
-        <button class="cta-button" onclick="generateAvatar()">Generate Avatar</button>
-      </div>
-      
-      <div class="avatar-display" id="avatarDisplay">
-        <!-- Avatar cards will be added here dynamically -->
-      </div>
+        <section id="access">
+            <div class="terminal-box">
+                <div class="final-cta-box" id="paymentSection">
+                    <h2 class="terminal-title">Step 3: Access the IPNOTEC Realm</h2>
+                    <p class="terminal-description">You are ready. Secure your place in the IPNOTEC ecosystem. The application deployment is imminent. An SMS with your access credentials will be sent to your registered number upon launch.</p>
+                    <div class="price">₹1001</div>
+                    <button class="action-button" onclick="joinWaitlist()">Pay & Join Waitlist</button>
+                </div>
+                <div id="confirmationSection" style="display: none;">
+                    <h2 class="confirmation-message">Welcome to the Future!</h2>
+                    <p style="text-align: center; font-size: 1.2rem; color: #ccc;">Your VIP ticket is confirmed and your place is secured. Stand by for your access transmission.</p>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="footer">
+            IPNOTEC MULTIVERSE SIMULATION • VERSION 10.1 • CONNECTION STABLE
+        </footer>
     </div>
-  </section>
 
-  <!-- Waitlist Section -->
-  <section class="waitlist-section" id="waitlist">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Join The VIP Waitlist</h2>
-        <p class="section-subtitle">Secure your spot for the IPNOTEC VIP app launch. We'll send installation details to your phone number when ready.</p>
-      </div>
-      
-      <div class="waitlist-container">
-        <div class="price-tag">₹1001</div>
-        <p>One-time fee to create your VIP profile and join the waitlist</p>
+    <script>
+        let selectedTribeCode = 'VIP';
+        let selectedTribeColor = '#8F00F0';
         
-        <ul class="benefits-list">
-          <li>Your unique Virtual IP linked to your phone number</li>
-          <li>All your created avatars saved in your profile</li>
-          <li>Early access to the IPNOTEC VIP app</li>
-          <li>Invitation to exclusive launch events</li>
-          <li>Priority access to future tribe connections</li>
-        </ul>
+        // Set global color for the UI
+        function setGlobalColor(color) {
+            document.documentElement.style.setProperty('--current-color', color);
+            document.documentElement.style.setProperty('--sf-accent', color);
+        }
         
-        <button class="cta-button" onclick="joinWaitlist()">Join Waitlist & Pay ₹1001</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-info">
-          <div class="footer-logo">IPNOTEC.VIP</div>
-          <p class="footer-desc">Creating productive futures through digital identity innovation. Join us to step into your future.</p>
-          <div class="social-links">
-            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
-            <a href="#" class="social-icon"><i class="fab fa-discord"></i></a>
-            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
-            <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
-          </div>
-        </div>
+        // Calculate sum of digits
+        function sumDigits(str) {
+            return str.toString().split('').reduce((sum, digit) => {
+                const num = parseInt(digit, 10);
+                return sum + (isNaN(num) ? 0 : num);
+            }, 0);
+        }
         
-        <div class="footer-links">
-          <h3 class="footer-title">Quick Links</h3>
-          <ul class="footer-links">
-            <li><a href="#virtual-ip"><i class="fas fa-chevron-right"></i> Virtual IP</a></li>
-            <li><a href="#avatars"><i class="fas fa-chevron-right"></i> Avatars</a></li>
-            <li><a href="#waitlist"><i class="fas fa-chevron-right"></i> Waitlist</a></li>
-            <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
-          </ul>
-        </div>
+        // Generate I-ID
+        function generateIID() {
+            const countryCode = document.getElementById('countryCode').value;
+            const phone = document.getElementById('phone').value;
+            const dob = document.getElementById('dob').value;
+            
+            if (!countryCode || !phone || !dob) { 
+                alert("Please fill in all fields: Country Code, Phone Number, and Date of Birth."); 
+                return; 
+            }
+            
+            if (!/^\d{10}$/.test(phone)) { 
+                alert("Please enter a valid 10-digit phone number."); 
+                return; 
+            }
+            
+            const phoneSum = sumDigits(phone);
+            const dobSum = sumDigits(dob.replace(/-/g, ''));
+            const ipcCode = phoneSum + dobSum;
+            const iid_part = `${ipcCode}-${phoneSum}-${dobSum}`;
+            const finalIID = `${countryCode}${phone}-${iid_part}`;
+            
+            document.getElementById('phoneSum').textContent = phoneSum;
+            document.getElementById('dobSum').textContent = dobSum;
+            document.getElementById('ipcCode').textContent = ipcCode;
+            document.getElementById('finalIID').textContent = finalIID;
+            
+            document.getElementById('iidOutput').classList.add('active');
+            
+            // Scroll to next section
+            document.getElementById('avatars').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
         
-        <div class="footer-links">
-          <h3 class="footer-title">Contact</h3>
-          <ul class="footer-links">
-            <li><a href="#"><i class="fas fa-envelope"></i> contact@ipnotec.vip</a></li>
-            <li><a href="#"><i class="fas fa-map-marker-alt"></i> Future City Hub</a></li>
-            <li><a href="#"><i class="fas fa-calendar-alt"></i> Coming Soon</a></li>
-          </ul>
-        </div>
-      </div>
-      
-      <div class="copyright">
-        <p>&copy; 2023 IPNOTEC.VIP. All rights reserved. Future is Productive™</p>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    // Virtual IP Generation
-    function generateVirtualIP() {
-      const countryCode = document.getElementById('countryCode').value;
-      const phoneNumber = document.getElementById('phoneNumber').value.trim();
-      const dob = document.getElementById('dob').value;
-      
-      if (!countryCode) {
-        alert("Please select your country code");
-        return;
-      }
-      
-      if (!phoneNumber) {
-        alert("Please enter your phone number");
-        return;
-      }
-      
-      if (!dob) {
-        alert("Please enter your date of birth");
-        return;
-      }
-      
-      // Simple hash generation for demo purposes
-      const hash = Math.floor(Math.random() * 1000000).toString().padStart(6, '0');
-      const virtualIP = `IP-${countryCode}-${phoneNumber.slice(-4)}-${hash}`;
-      
-      document.getElementById('virtualIpResult').textContent = virtualIP;
-      document.getElementById('virtualIpOutput').style.display = 'block';
-      
-      // Scroll to the result
-      document.getElementById('virtualIpOutput').scrollIntoView({ behavior: 'smooth' });
-    }
-    
-    // Avatar Purpose Examples
-    const purposeExamples = [
-      "This avatar represents my future as a tech entrepreneur building sustainable AI solutions",
-      "Creating this avatar to explore my potential as a digital nomad and content creator",
-      "This avatar will help me connect with like-minded spiritual seekers on a growth journey",
-      "Focused on building my professional network in the renewable energy sector",
-      "Exploring creative pursuits and artistic collaborations through this avatar",
-      "Developing leadership skills and connecting with mentors in my industry",
-      "Building a community around mindfulness and holistic wellness practices"
-    ];
-    
-    // Avatar Goals Examples
-    const goalsExamples = [
-      "Looking to connect with AI researchers and investors in the sustainability space",
-      "Seeking knowledge about remote work opportunities and digital nomad lifestyle",
-      "Want to participate in meditation retreats and spiritual growth workshops",
-      "Interested in finding co-founders for my clean energy startup idea",
-      "Looking for collaborators on creative projects and artistic ventures",
-      "Seeking mentorship and professional development opportunities",
-      "Want to build a community around holistic health and wellness"
-    ];
-    
-    // Random generators
-    function generateRandomPurpose() {
-      const randomPurpose = purposeExamples[Math.floor(Math.random() * purposeExamples.length)];
-      document.getElementById('avatarPurpose').value = randomPurpose;
-    }
-    
-    function generateRandomGoals() {
-      const randomGoals = goalsExamples[Math.floor(Math.random() * goalsExamples.length)];
-      document.getElementById('avatarGoals').value = randomGoals;
-    }
-    
-    // Purpose selection
-    let selectedPurpose = '';
-    
-    function selectPurpose(element, purpose) {
-      document.querySelectorAll('.purpose-option').forEach(opt => opt.classList.remove('selected'));
-      element.classList.add('selected');
-      selectedPurpose = purpose;
-    }
-    
-    // Avatar generation
-    function generateAvatar() {
-      const purpose = document.getElementById('avatarPurpose').value.trim();
-      const goals = document.getElementById('avatarGoals').value.trim();
-      
-      if (!purpose) {
-        alert("Please describe the purpose of your avatar");
-        return;
-      }
-      
-      if (!goals) {
-        alert("Please describe what you're looking for with this avatar");
-        return;
-      }
-      
-      if (!selectedPurpose) {
-        alert("Please select an avatar type");
-        return;
-      }
-      
-      // Generate avatar name based on purpose
-      const avatarName = generateAvatarName(purpose);
-      
-      // Create avatar card
-      const avatarDisplay = document.getElementById('avatarDisplay');
-      const avatarCard = document.createElement('div');
-      avatarCard.className = 'avatar-card';
-      avatarCard.innerHTML = `
-        <div class="avatar-header">
-          <div class="avatar-icon">
-            <i class="${getPurposeIcon(selectedPurpose)}"></i>
-          </div>
-          <div>
-            <div class="avatar-title">${avatarName}</div>
-            <div class="avatar-purpose-badge">${selectedPurpose.charAt(0).toUpperCase() + selectedPurpose.slice(1)}</div>
-          </div>
-        </div>
-        <div class="avatar-details">
-          <div class="avatar-detail">
-            <h4>Purpose</h4>
-            <p>${purpose}</p>
-          </div>
-          <div class="avatar-detail">
-            <h4>Goals</h4>
-            <p>${goals}</p>
-          </div>
-        </div>
-      `;
-      
-      avatarDisplay.appendChild(avatarCard);
-      avatarDisplay.classList.add('active');
-      
-      // Scroll to the new avatar
-      avatarCard.scrollIntoView({ behavior: 'smooth' });
-      
-      // Reset form
-      document.getElementById('avatarPurpose').value = '';
-      document.getElementById('avatarGoals').value = '';
-      document.querySelectorAll('.purpose-option').forEach(opt => opt.classList.remove('selected'));
-      selectedPurpose = '';
-    }
-    
-    function generateAvatarName(purpose) {
-      const words = purpose.split(' ');
-      const descriptors = [
-        "Quantum", "Nexus", "Vortex", "Zenith", "Aether", "Orion", "Nova",
-        "Pinnacle", "Horizon", "Eclipse", "Infinity", "Odyssey", "Vertex"
-      ];
-      
-      const randomDescriptor = descriptors[Math.floor(Math.random() * descriptors.length)];
-      const focusWord = words.length > 3 ? words[3] : words[words.length - 1];
-      
-      return `${randomDescriptor} ${focusWord.charAt(0).toUpperCase() + focusWord.slice(1)}`;
-    }
-    
-    function getPurposeIcon(purpose) {
-      switch(purpose) {
-        case 'personal': return 'fas fa-user';
-        case 'professional': return 'fas fa-briefcase';
-        case 'spiritual': return 'fas fa-spa';
-        default: return 'fas fa-user';
-      }
-    }
-    
-    // Waitlist function
-    function joinWaitlist() {
-      const virtualIP = document.getElementById('virtualIpResult')?.textContent;
-      const avatars = document.querySelectorAll('.avatar-card');
-      
-      if (!virtualIP) {
-        alert("Please generate your Virtual IP first");
-        document.getElementById('virtual-ip').scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
-      
-      if (avatars.length === 0) {
-        alert("Please create at least one avatar before joining the waitlist");
-        document.getElementById('avatars').scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
-      
-      // In a real implementation, this would process payment and submit data
-      alert("Thank you for joining the IPNOTEC VIP waitlist! We'll send app installation details to your phone number when ready.");
-    }
-    
-    // Smooth scrolling for navigation
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        document.querySelector(this.getAttribute('href')).scrollIntoView({
-          behavior: 'smooth'
+        // Tribe selection
+        const tribeOptions = document.getElementById('tribeOptions');
+        tribeOptions.addEventListener('click', (e) => {
+            const target = e.target.closest('.color-option');
+            if (!target) return;
+            
+            tribeOptions.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('selected'));
+            target.classList.add('selected');
+            
+            selectedTribeCode = target.dataset.code;
+            selectedTribeColor = target.dataset.colorHex;
+            setGlobalColor(selectedTribeColor);
         });
-      });
-    });
-  </script>
+        
+        // Generate random name
+        function generateRandomName() {
+            const prefixes = ["Cyber", "Neuro", "Quantum", "Astro", "Bio", "Zero", "Echo", "Zen", "Orion", "Nova", "Apex", "Rogue"];
+            const middles = ["Core", "Link", "Sync", "Byte", "Flux", "Mind", "Grid", "Pulse", "Shift", "Gen", "Wave", "Blade"];
+            const suffixes = ["X", "7", "Prime", "One", "AI", "OS", "VI", "IO", "MKII", "Max", "9000", "Zero"];
+            
+            const randomName = prefixes[Math.floor(Math.random() * prefixes.length)] + 
+                              middles[Math.floor(Math.random() * middles.length)] + 
+                              suffixes[Math.floor(Math.random() * suffixes.length)];
+            
+            document.getElementById('futureName').value = randomName;
+        }
+        
+        // Generate random aspiration
+        function generateRandomAspiration() {
+            const aspirations = [
+                "to build a decentralized network for creative collaboration.",
+                "funding for a breakthrough in renewable energy storage.",
+                "a team of bio-engineers to create sustainable materials.",
+                "a platform that connects global artisans with a modern market.",
+                "to pioneer new forms of immersive digital art and experiences.",
+                "a community dedicated to urban farming and food security.",
+                "mentorship from leaders in the AI and machine learning space."
+            ];
+            
+            document.getElementById('avatarLookingFor').value = aspirations[Math.floor(Math.random() * aspirations.length)];
+        }
+        
+        // Generate avatar
+        function generateAvatar() {
+            const purpose = document.getElementById('avatarPurpose').value.trim();
+            const lookingFor = document.getElementById('avatarLookingFor').value.trim();
+            const reason = document.getElementById('avatarReason').value;
+            const futureName = document.getElementById('futureName').value.trim();
+            const futureCity = document.getElementById('futureCity').value;
+            
+            if (!purpose || !lookingFor || !futureName || !futureCity) { 
+                alert("Please complete all fields for your avatar."); 
+                return; 
+            }
+            
+            const avatarIdString = `${selectedTribeCode}.${futureCity}.${futureName}`;
+            const avatarCard = document.createElement('div');
+            avatarCard.className = 'avatar-card';
+            avatarCard.style.borderColor = selectedTribeColor;
+            
+            avatarCard.innerHTML = `
+                <div class="avatar-summary"> 
+                    For <span class="highlight">${reason}</span> purposes, this Avatar seeks <span class="highlight">${lookingFor}</span> with the goal to <span class="highlight">${purpose}</span>. 
+                </div> 
+                <div class="avatar-id"> 
+                    ${avatarIdString} 
+                </div>
+            `;
+            
+            document.getElementById('avatarList').appendChild(avatarCard);
+            
+            // Reset form
+            document.getElementById('avatarPurpose').value = '';
+            document.getElementById('avatarLookingFor').value = '';
+            document.getElementById('futureName').value = '';
+            
+            // Scroll to next section
+            document.getElementById('access').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        
+        // Join waitlist
+        function joinWaitlist() {
+            document.getElementById('paymentSection').style.display = 'none';
+            document.getElementById('confirmationSection').style.display = 'block';
+            setGlobalColor('#00FF00');
+            
+            // Visual effect
+            document.querySelector('.terminal-box').style.boxShadow = '0 0 40px rgba(0, 255, 0, 0.4)';
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            setGlobalColor('#00B0F0');
+        });
+    </script>
 </body>
 </html>
